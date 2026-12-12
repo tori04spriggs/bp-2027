@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- The whole page, in English -->
+<html lang="en">
+
+<head>
+    <!-- Text encoding, so curly quotes and emoji show correctly -->
+    <meta charset="utf-8">
+    <!-- Fit the phone's screen, including around the notch -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <!-- Color of the browser bar on her phone (dark mode changes it) -->
+    <meta name="theme-color" content="#ffffff">
+    <!-- Lets it open full screen if she adds it to her home screen -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <!-- Browser tab title -->
+    <title>The Birthday Post</title>
+    <!-- Start connecting to Google Fonts early so the text appears faster -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- The three fonts: blackletter masthead, Bodoni headlines, Franklin labels -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Libre+Franklin:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- The stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 1. COUNTDOWN (and the week-before edition) -->
+    <section id="countdown" class="screen">
+        <!-- Masthead: paper name and tagline (app.js fills them in) -->
+        <header class="mast">
+            <h1 class="flag" data-paper></h1>
+            <p class="tagline" data-tagline></p>
+        </header>
+        <!-- Today's date and the weather line -->
+        <div class="dateline"><span data-today></span><span data-weather></span></div>
+        <!-- The countdown itself -->
+        <main class="cd">
+            <!-- Red "Developing story" label with a pulsing dot -->
+            <p class="kicker hot"><i class="pulse"></i>Developing story</p>
+            <!-- Countdown heading -->
+            <h2 class="cd-h">The story drops in</h2>
+            <!-- Days, hours, minutes and seconds (app.js updates the numbers) -->
+            <div class="cd-clock" role="timer" aria-live="off">
+                <div><b id="cdD">00</b><span>days</span></div>
+                <div><b id="cdH">00</b><span>hours</span></div>
+                <div><b id="cdM">00</b><span>minutes</span></div>
+                <div><b id="cdS">00</b><span>seconds</span></div>
+            </div>
+            <!-- The exact date and time the story drops -->
+            <p class="cd-when" id="cdWhen"></p>
+
+            <!-- Rotating teaser lines at the bottom -->
+            <p class="cd-tease" id="cdTip"></p>
+        </main>
+    </section>
+
+    <!-- Settings and content (loads first) -->
+    <script src="config.js"></script>
+    <!-- Core: starts everything, so it loads last -->
+    <script src="app.js"></script>
+</body>
+
+</html>

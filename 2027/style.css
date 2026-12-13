@@ -1,0 +1,344 @@
+/* The Birthday Post — clean editorial styles */
+:root {
+    --ink: #111;
+    --ink2: #2a2a2a;
+    --gray: #666;
+    --gray2: #949494;
+    --line: #e2e2e2;
+    --soft: #f6f6f4;
+    --bg: #fff;
+    --card: #fff;
+    --on-ink: #fff;
+    --live: #c8102e;
+    /* Birthday post logo font */
+    --flag: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+
+    /* headline font */
+    --display: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+    /* body font */
+    --serif: Georgia, 'Times New Roman', serif;
+
+    /* labels font */
+    --sans: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    -webkit-text-size-adjust: 100%
+}
+
+/*page background, text color, body font and size */
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden
+}
+
+/*buttons use the page's font */
+button {
+    font: inherit;
+    color: inherit
+}
+
+p {
+    margin: 0 0 .9em
+}
+
+a {
+    color: inherit
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    min-height: 100dvh
+}
+
+.screen.on {
+    display: block
+}
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0)
+}
+
+.small {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.45
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center
+}
+
+.row.center {
+    justify-content: center
+}
+
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px
+}
+
+/* ---------- shared ---------- */
+.flag {
+    font-family: var(--flag);
+    font-weight: 400;
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1;
+    margin: 0;
+    text-align: center;
+    letter-spacing: .005em;
+    color: var(--ink)
+}
+
+.flag.sm {
+    font-size: 28px
+}
+
+.tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gray);
+    text-align: center;
+    margin: 8px 0 0
+}
+
+.mast {
+    padding: 22px 16px 14px;
+    text-align: center
+}
+
+.mast.compact {
+    padding: 16px;
+    border-bottom: 1px solid var(--line)
+}
+
+.mast.compact .flag {
+    font-size: 34px
+}
+
+.dateline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--gray);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--ink);
+    padding: 8px 2px;
+    max-width: 1120px;
+    margin: 0 auto
+}
+
+.kicker {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+    color: var(--ink)
+}
+
+.kicker.red,
+.kicker.hot {
+    color: var(--live)
+}
+
+.pulse {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--live);
+    margin-right: 6px;
+    vertical-align: 1px;
+    animation: pulse 1.6s ease-in-out 6
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 14px;
+    background: var(--ink);
+    color: var(--on-ink);
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    padding: 10px 20px;
+    cursor: pointer;
+    text-decoration: none;
+    line-height: 1.2;
+    transition: background .15s, color .15s
+}
+
+.btn:hover {
+    background: #333
+}
+
+.btn.ghost {
+    background: var(--card);
+    color: var(--ink)
+}
+
+.btn.ghost:hover {
+    background: var(--soft)
+}
+
+.btn.wide {
+    width: 100%
+}
+
+.link {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    color: var(--ink)
+}
+
+/* ---------- 1. countdown ---------- */
+#countdown .mast {
+    padding-top: 34px
+}
+
+.cd {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 18px 80px;
+    text-align: center
+}
+
+/* "The story drops in"*/
+.cd-h {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.1;
+    margin: 0 0 26px
+}
+
+/*countdown numbers side by side */
+.cd-clock {
+    display: flex;
+    justify-content: center;
+    gap: clamp(18px, 5vw, 48px);
+    margin-bottom: 14px
+}
+
+.cd-clock b {
+    display: block;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(46px, 10vw, 88px);
+    line-height: 1;
+    font-variant-numeric: tabular-nums
+}
+
+/*"days", "hours" labels */
+.cd-clock span {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: .08em
+}
+
+/* The date line under the clock */
+.cd-when {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--gray);
+    margin-bottom: 40px
+}
+
+/*rotating teaser line, which fades between lines */
+.cd-tease {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink2);
+    margin-top: 34px;
+    transition: opacity .4s;
+    min-height: 1.5em
+}
+
+
+/* ---------- motion ---------- */
+/*animations*/
+@keyframes pulse {
+    50% {
+        opacity: .35
+    }
+}
+
+@keyframes alertIn {
+    from {
+        opacity: 0;
+        transform: translateY(-18px)
+    }
+}
+
+@keyframes alertOut {
+    to {
+        opacity: 0;
+        transform: translateY(-18px)
+    }
+}
+
+/* ---------- different use cases ---------- */
+/* Tablets: fewer columns */
+@media (max-width:900px) {}
+
+/* Phones */
+@media (max-width:640px) {
+
+    /* Slightly smaller text */
+    body {
+        font-size: 16px
+    }
+
+    .dateline {
+        justify-content: center
+    }
+
+    .dateline span:last-child {
+        display: none
+    }
+}
+
+/*reduce motion, skip the animations */
+@media (prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important
+    }
+}
